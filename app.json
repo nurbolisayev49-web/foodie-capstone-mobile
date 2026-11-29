@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Foodie",
+    "slug": "foodie-capstone-mobile",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      ["expo-image-picker", { "photosPermission": "Foodie uses your photos to add pictures to your own recipes.", "microphonePermission": false }],
+      ["expo-notifications", { "enableBackgroundRemoteNotifications": false }]
+    ],
+    "android": { "adaptiveIcon": { "backgroundColor": "#FFF8EF" } },
+    "ios": { "supportsTablet": true }
+  }
+}

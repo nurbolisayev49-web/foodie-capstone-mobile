@@ -1,0 +1,13 @@
+import React from 'react';
+import { Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import ScreenHeader from './ScreenHeader';
+import RecipeCard from './RecipeCard';
+import { colors } from './theme';
+
+export default function MyRecipesScreen({ recipes, favorites, onBack, onAdd, onOpen, onEdit, onDelete, onFavorite }) {
+  const confirmDelete = (recipe) => Alert.alert('Delete recipe?', `Remove “${recipe.title}” from My Food?`, [{ text: 'Cancel', style: 'cancel' }, { text: 'Delete', style: 'destructive', onPress: () => onDelete(recipe.id) }]);
+  return <View style={{ flex: 1, backgroundColor: colors.cream }}><ScreenHeader title="My Food" onBack={onBack} action="＋ Add" onAction={onAdd} /><ScrollView contentContainerStyle={{ padding: 17, paddingBottom: 35 }}>
+    <Text style={{ color: colors.orange, fontSize: 9, fontWeight: '800', letterSpacing: 1.5 }}>YOUR OWN COLLECTION</Text><Text style={{ marginTop: 6, marginBottom: 7, color: colors.ink, fontFamily: 'Georgia', fontSize: 25 }}>Made by you.</Text><Text style={{ marginBottom: 15, color: colors.muted, fontSize: 10 }}>Add, revisit, edit, or remove the recipes you created.</Text>
+    {!recipes.length ? <View style={{ minHeight: 210, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: colors.orange, fontSize: 29 }}>♧</Text><Text style={{ marginTop: 8, color: colors.ink, fontFamily: 'Georgia', fontSize: 18 }}>Your recipe box is empty.</Text><TouchableOpacity onPress={onAdd} style={{ marginTop: 13, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 5, backgroundColor: colors.green }}><Text style={{ color: colors.white, fontSize: 10, fontWeight: '800' }}>＋ Add a new recipe</Text></TouchableOpacity></View> : recipes.map((recipe) => <View key={recipe.id} style={{ marginBottom: 13 }}><RecipeCard recipe={recipe} favorite={favorites.includes(recipe.id)} compact onPress={() => onOpen(recipe)} onFavorite={() => onFavorite(recipe)} /><View style={{ marginTop: 6, flexDirection: 'row', gap: 8 }}><TouchableOpacity onPress={() => onEdit(recipe)} style={{ flex: 1, paddingVertical: 9, alignItems: 'center', borderWidth: 1, borderColor: colors.line, borderRadius: 5, backgroundColor: colors.white }}><Text style={{ color: colors.green, fontSize: 10, fontWeight: '800' }}>Edit recipe</Text></TouchableOpacity><TouchableOpacity onPress={() => confirmDelete(recipe)} style={{ flex: 1, paddingVertical: 9, alignItems: 'center', borderWidth: 1, borderColor: '#EBD8D1', borderRadius: 5, backgroundColor: '#FFF9F7' }}><Text style={{ color: colors.coral, fontSize: 10, fontWeight: '800' }}>Delete</Text></TouchableOpacity></View></View>)}
+  </ScrollView></View>;
+}
